@@ -1,3 +1,7 @@
+Cette page contient les différentes possibilités données par GitHub pour l'édition de texte
+
+
+
 # Titre 1
 ## Titre 2
 ### Titre 3
