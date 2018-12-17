@@ -9,7 +9,7 @@
 8. Retourner dans l'onglet "Session", entrer l'IP et cliquer sur "Open"
 
 # Connexion à Linux (FS) depuis Linux (SSH)
-1. Importer la clé .ppk sur la machine SSH avec WinSCP
+1. Importer la clé .pem sur la machine SSH avec WinSCP
 2. Se connecter à la machine FS :
 > ssh -i LIN3_GROUPE3.pem admin@10.3.1.6
 3. Pour éviter de taper la commande, on peut faire un alias : 
