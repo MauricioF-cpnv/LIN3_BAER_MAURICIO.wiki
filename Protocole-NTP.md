@@ -2,6 +2,9 @@
 
 ## Serveur NTP Linux
 
+
+`sudo iptables -A OUTPUT -p udp --sport 123 -j ACCEPT`
+`sudo iptables-save > iptables.dat`
 ## Client NTP Linux
 
 ## Client NTP Windows
