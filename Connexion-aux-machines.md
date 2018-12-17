@@ -1,4 +1,4 @@
-# Connexion à Linux avec PuttY
+# Connexion à Linux (SSH) avec PuttY
 1. Télécharger le certificat fourni (.pem)
 2. Ouvrir PuttYgen
 3. Cliquer sur "Load" et choisir le certificat (.pem)
@@ -8,8 +8,19 @@
 7. Charger le certificat au format .ppk
 8. Retourner dans l'onglet "Session", entrer l'IP et cliquer sur "Open"
 
-# Connexion à Windows
+# Connexion à Linux (FS) depuis Linux (SSH)
+1. Importer la clé .ppk sur la machine SSH avec WinSCP
+2. Se connecter à la machine FS :
+> ssh -i LIN3_GROUPE3.pem admin@10.3.1.6
+3. Pour éviter de taper la commande, on peut faire un alias : 
+* Éditer le fichier .bashrc
+> nano .bashrc
+* Ajouter l'alias
+> alias ssh2='ssh -i LIN3_GROUPE3.pem admin@10.3.1.6'
+* Recharger la config
+> source ~/.bashrc
 
+# Connexion à Windows (DB)
 1. Avant de pouvoir se connecter au serveur Windows, il faut effectuer la connexion à Linux avec PuttY
 2. Dans PuttY, sous "SSH", puis "Tunnels", il faut ajouter les informations suivantes:
    * Source Port: Port source qui permettra d'ouvrir la connexion nous allons prendre _2860_
