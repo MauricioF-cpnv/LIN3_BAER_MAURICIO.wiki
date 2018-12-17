@@ -7,8 +7,8 @@
 ## Client NTP Windows
 
 
-Stop-Service w32time
-w32tm /config /manualpeerlist:10.3.1.5;10.3.1.6 /syncfromflags:MANUAL
-Start-Service w32time
-w32tm /resync
-w32tm /query /status
+`Stop-Service w32time`
+`w32tm /config /manualpeerlist:10.3.1.5;10.3.1.6 /syncfromflags:MANUAL`
+`Start-Service w32time`
+`w32tm /resync`
+`w32tm /query /status`
