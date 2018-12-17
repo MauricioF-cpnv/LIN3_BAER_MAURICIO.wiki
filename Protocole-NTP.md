@@ -72,11 +72,11 @@ sudo tcpdump -i any udp port 123 -v
 ## Client NTP Windows
 
 
-`Stop-Service w32time`
+`stop-service w32time`
 
 `w32tm /config /manualpeerlist:10.3.1.5;10.3.1.6 /syncfromflags:MANUAL`
 
-`Start-Service w32time`
+`start-service w32time`
 
 `w32tm /resync`
 
