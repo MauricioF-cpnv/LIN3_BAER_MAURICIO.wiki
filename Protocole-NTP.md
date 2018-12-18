@@ -69,6 +69,22 @@ sudo tcpdump -i any udp port 123 -v
 ```
 ![Result](https://bitbucket.org/NGY_CPNV/lin3/wiki/img/dcpdumpOn123.PNG)
 
+* set ntp log
+  * create the log path and directory (if not exists)
+  ![Result](https://bitbucket.org/NGY_CPNV/lin3/wiki/img/checkLogPath.PNG)
+```
+sudo mkdir -p /opt/ntp/
+```
+  * set log in ntp.conf
+    * add "logfile /opt/ntp/ntp.log"
+  ![Result](https://bitbucket.org/NGY_CPNV/lin3/wiki/img/setLogNTP.PNG)
+  * restart service
+  * read the log
+```
+tail -f /opt/ntp/ntp.log
+```
+![Result](https://bitbucket.org/NGY_CPNV/lin3/wiki/img/readNTPLog.PNG)
+
 ## Client NTP Windows
 
 
