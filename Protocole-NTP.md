@@ -90,15 +90,11 @@ tail -f /opt/ntp/ntp.log
 
 ## Client NTP Windows
 
-
-`stop-service w32time`
-
-`w32tm /config /manualpeerlist:10.3.1.5;10.3.1.6 /syncfromflags:MANUAL`
-
-`w32tm /debug /enable /file:C:\temp\log\w32tm.log /size:10000000 /entries:0-300`
-
-`start-service w32time`
-
-`w32tm /resync`
-
-`w32tm /query /status`
+```
+stop-service w32time
+w32tm /config /manualpeerlist:10.3.1.5;10.3.1.6 /syncfromflags:MANUAL
+w32tm /debug /enable /file:C:\temp\log\w32tm.log /size:10000000 /entries:0-300
+start-service w32time
+w32tm /resync
+w32tm /query /status
+```
