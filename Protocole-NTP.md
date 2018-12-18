@@ -3,8 +3,11 @@
 ## Serveur NTP Linux
 
 
-`sudo iptables -A INPUT -p udp --dport 123 -j ACCEPT`
-`sudo iptables-save > iptables.dat`
+```
+sudo iptables -A INPUT -p udp --dport 123 -j ACCEPT
+sudo iptables-save > iptables.dat
+```
+
 ## Client NTP Linux
 
 * check the current date
