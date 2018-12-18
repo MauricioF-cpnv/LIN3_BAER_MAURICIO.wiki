@@ -20,7 +20,11 @@ sudo systemctl start ntp
 sudo systemctl status ntp
 ntpq -p
 sudo mkdir -p /opt/ntp/
-* add :
+````
+* add in /etc/ntp.conf :
+````
 logfile /opt/ntp/ntp.log
+````
+````
 tail -f /opt/ntp/ntp.log
 ````
