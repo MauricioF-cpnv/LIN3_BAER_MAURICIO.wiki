@@ -26,5 +26,8 @@ sudo mkdir -p /opt/ntp/
 logfile /opt/ntp/ntp.log
 ````
 ````
+sudo systemctl start ntp
+````
+````
 tail -f /opt/ntp/ntp.log
 ````
