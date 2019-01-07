@@ -9,6 +9,14 @@ start-service w32time
 w32tm /resync
 w32tm /query /status
 ````
+## DNS
+````
+WMIC computersystem where caption='EC2AMAZ-4D42EES' rename db
+
+echo 10.3.1.5 ssh.lin3.cpnv.ch >> %WINDIR%\system32\drivers\etc\hosts
+echo 10.3.1.6 fs.lin3.cpnv.ch >> %WINDIR%\system32\drivers\etc\hosts
+echo 10.3.1.7 db.lin3.cpnv.ch >> %WINDIR%\system32\drivers\etc\hosts
+````
 # Linux
 ## NTP
 ````
