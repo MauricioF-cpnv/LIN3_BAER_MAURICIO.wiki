@@ -39,9 +39,9 @@ sudo reboot now
 ````
 #### Edition du fichier hosts
 ##### Linux
-Pour que le contenu du fichier hosts soit persistent, il faut commenter la ligne "update_etc_hosts" du fichier /etc/cloud/cloud.cfg
+Pour que le contenu du fichier hosts soit persistent, il faut commenter la ligne _update_etc_hosts_ du fichier _/etc/cloud/cloud.cfg_
 
-Ensuite, on peut ajouter les lignes suivantes dans le fichier /etc/hosts :
+Ensuite, on peut ajouter les lignes suivantes dans le fichier _/etc/hosts_ :
 ````
 10.3.1.5 ssh.lin3.cpnv.ch
 10.3.1.6 fs.lin3.cpnv.ch
