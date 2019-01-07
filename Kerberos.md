@@ -11,7 +11,7 @@ hostname
 
 Cette valeur devra ensuite être utilisé dans le champ _current_name_
 ````
-WMIC computersystem where caption='current_name' rename db
+WMIC computersystem where caption='current_name' rename new_name
 ````
 Pour notre machine Windows Amazon cela donne:
 ````
