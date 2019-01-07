@@ -2,7 +2,6 @@
 ## Configuration NTP
 Voir chapitre précédent
 ## Configuration DNS
-### Configuration sous Linux
 ### Configuration sous Windows
 #### Changement du nom de la machine Windows
 Avant de commencer il faudra changer le nom de la machine Windows. Pour cela, il faudra nous munir du nom actuel de la machine:
@@ -25,7 +24,7 @@ echo 10.3.1.5 ssh.lin3.cpnv.ch >> %WINDIR%\system32\drivers\etc\hosts
 echo 10.3.1.6 fs.lin3.cpnv.ch >> %WINDIR%\system32\drivers\etc\hosts
 echo 10.3.1.7 db.lin3.cpnv.ch >> %WINDIR%\system32\drivers\etc\hosts
 ````
-### Changement du nom des machines Linux
+### Configuration sous Linux
 Afin que le nom d'hôte soit persistant, il faut taper la commande suivante pour changer le nom d'hôte :
 #### Serveur SSH :
 ````
