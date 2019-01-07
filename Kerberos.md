@@ -20,7 +20,7 @@ WMIC computersystem where caption='EC2AMAZ-4D42EES' rename db
 ````
 Le serveur devra être redémarré afin d'obtenir son nouveau nom
 
-#### Changement du nom de la machine Windows
+#### Changement du nom des machines Linux
 Afin que le nom d'hôte soit persistant, il faut taper la commande suivante pour changer le nom d'hôte :
 ##### Serveur SSH :
 ````
