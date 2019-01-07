@@ -50,5 +50,10 @@ Ensuite, on peut ajouter les lignes suivantes dans le fichier _/etc/hosts_ :
 
 
 ## Configuration pare-feu
-### Configuration sous Linux
-### Configuration sous Windows
+Kerberos utilise les ports 88 et 749 qu'il faudra donc ouvrir:
+````
+sudo iptables -I INPUT -m state --state NEW -m tcp -p tcp --dport 88 -j ACCEPT
+sudo iptables -I INPUT -m state --state NEW -m udp -p udp --dport 88 -j ACCEPT
+sudo iptables -I INPUT -m state --state NEW -m tcp -p tcp --dport 749 -j ACCEPT
+sudo iptables-save > iptables.dat
+````
