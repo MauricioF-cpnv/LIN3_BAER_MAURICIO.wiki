@@ -64,56 +64,78 @@ sudo apt-get install krb5-{admin-server,kdc}
 ````
 Kerberos aura besoin de certains paramètres pour pouvoir commencer:
 
+````
 Realm: lin3.cpnv.ch
 kerb serv: fs.lin3.cpnv.ch
 admin serv: fs.lin3.cpnv.ch
+````
 
-
+````
 sudo krb5_newrealm
+````
 
+````
 Cpnv123.
+````
 
+````
 nano /etc/krb5.conf
+````
+
+````
 [domain-realm]
 .lin3.cpnv.ch= lin3.cpnv.ch
 lin3.cpnv.ch= lin3.cpnv.ch
+````
+
+````
 [logging]
 	kdc = FILE:/var/log/kerberos/krb5kdc.log
 	admin_server = FILE:/var/log/kerberos/kadmin.log
 	default = FILE:/var/log/kerberos/krb5lib.log
 
-
+````
+````
 sudo mkdir /var/log/kerberos
 sudo touch /var/log/kerberos/{krb5kdc,kadmin,krb5lib}.log
 sudo chmod -R 750  /var/log/kerberos
+````
 
+````
 sudo invoke-rc.d krb5-admin-server restart
 sudo invoke-rc.d krb5-kdc restart
+````
 
+````
 nano /etc/krb5kdc/kadm5.acl
+````
 Enlever commentaire */admin *
 
-
+````
 sudo invoke-rc.d krb5-admin-server restart
+````
 
-
+````
 sudo kadmin.local
 kadmin.local:  add_policy -minlength 8 -minclasses 3 admin
 kadmin.local:  add_policy -minlength 8 -minclasses 4 host
 kadmin.local:  add_policy -minlength 8 -minclasses 4 service
 kadmin.local:  add_policy -minlength 8 -minclasses 2 user
+````
 
 Création d'un user admin
-
+````
 addprinc -policy admin admin/admin
 Cpnv123.
 Cpnv123.
 quit
-
+````
 Création d'un user normal
 
+````
 sudo kadmin -p admin/admin
 addprinc -policy user db
 Cpnv123.
 Cpnv123.
 quit
+````
