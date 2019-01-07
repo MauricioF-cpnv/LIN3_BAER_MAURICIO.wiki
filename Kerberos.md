@@ -56,3 +56,10 @@ sudo iptables -I INPUT -m state --state NEW -m udp -p udp --dport 88 -j ACCEPT
 sudo iptables -I INPUT -m state --state NEW -m tcp -p tcp --dport 749 -j ACCEPT
 sudo iptables-save > iptables.dat
 ````
+## Installation Kerberos
+
+Pour utiliser Kerberos, les paquets suivants sont nécessaires:
+````
+sudo apt-get install krb5-{admin-server,kdc}
+````
+Kerberos aura besoin de certains paramètres pour pouvoir commencer:
