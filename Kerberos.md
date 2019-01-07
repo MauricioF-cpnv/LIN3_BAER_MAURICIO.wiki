@@ -38,6 +38,15 @@ sudo hostnamectl set-hostname fs.lin3.cpnv.ch
 sudo reboot now
 ````
 #### Edition du fichier hosts
+##### Linux
+Pour que le contenu du fichier hosts soit persistent, il faut commenter la ligne "update_etc_hosts" du fichier /etc/cloud/cloud.cfg
+
+Ensuite, on peut ajouter les lignes suivantes dans le fichier /etc/hosts :
+````
+10.3.1.5 ssh.lin3.cpnv.ch
+10.3.1.6 fs.lin3.cpnv.ch
+10.3.1.7 db.lin3.cpnv.ch
+````
 
 
 ## Configuration pare-feu
