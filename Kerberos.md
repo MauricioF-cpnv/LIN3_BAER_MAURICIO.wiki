@@ -5,15 +5,18 @@ Voir chapitre précédent
 ### Configuration sous Linux
 ### Configuration sous Windows
 Avant de commencer il faudra changer le nom de la machine Windows. Pour cela, il faudra nous munir du nom actuel de la machine:
-````hostname````
+````
+hostname
+````
 
 Cette valeur devra ensuite être utilisé dans le champ _current_name_
-
-````WMIC computersystem where caption='current_name' rename db````
-
+````
+WMIC computersystem where caption='current_name' rename db
+````
 Pour notre machine Windows Amazon cela donne:
-
-````WMIC computersystem where caption='EC2AMAZ-4D42EES' rename db````
+````
+WMIC computersystem where caption='EC2AMAZ-4D42EES' rename db
+````
 
 ## Configuration pare-feu
 ### Configuration sous Linux
