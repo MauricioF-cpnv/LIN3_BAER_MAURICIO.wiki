@@ -139,3 +139,13 @@ Cpnv123.
 Cpnv123.
 quit
 ````
+
+### Connexion depuis client
+#### Client Linux
+````
+sudo apt install krb5-config krb5-clients krb5-user
+````
+Une fois le royaume configuré, il suffira de rentrer les commandes suivantes pour s'y connecter:
+````
+kinit -p USERNAME
+````
