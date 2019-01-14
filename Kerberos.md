@@ -1,6 +1,6 @@
 # Prérequis
 ## Configuration NTP
-Voir chapitre précédent
+Voir [chapitre précédent [NTP]](https://github.com/MauricioF-cpnv/LIN3_BAER_MAURICIO/wiki/Protocole-NTP)
 ## Configuration DNS
 ### Configuration sous Windows
 #### Changement du nom de la machine Windows
@@ -148,4 +148,14 @@ sudo apt install krb5-config krb5-clients krb5-user
 Une fois le royaume configuré, il suffira de rentrer les commandes suivantes pour s'y connecter:
 ````
 kinit -p USERNAME
+````
+Si la connexion se passe sans problème, il est possible d'afficher les informations de ticket:
+````
+admin@ssh:~$ klist
+Ticket cache: FILE:/tmp/krb5cc_1000
+Default principal: db@LIN3.CPNV.CH
+
+Valid starting       Expires              Service principal
+01/14/2019 13:41:20  01/14/2019 23:41:20  krbtgt/LIN3.CPNV.CH@LIN3.CPNV.CH
+        renew until 01/15/2019 13:41:18
 ````
