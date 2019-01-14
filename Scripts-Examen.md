@@ -12,7 +12,12 @@ w32tm /query /status
 ````
 ## DNS
 ````
-WMIC computersystem where caption='EC2AMAZ-4D42EES' rename db
+Function Rename-Computer([string]$newComputerName)
+{
+    $computer = Get-WmiObject -Class Win32_ComputerSystem
+    $computer.rename($newComputerName)
+}
+Rename-Computer("db")
 
 echo 10.3.1.5 ssh.lin3.cpnv.ch >> %WINDIR%\system32\drivers\etc\hosts
 echo 10.3.1.6 fs.lin3.cpnv.ch >> %WINDIR%\system32\drivers\etc\hosts
