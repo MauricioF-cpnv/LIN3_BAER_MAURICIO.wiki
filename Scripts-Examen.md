@@ -48,4 +48,5 @@ sudo systemctl start ntp
 ````
 tail -f /opt/ntp/ntp.log
 ````
-## Kerberos
+## Kerberos Server
+## Kerberos Client
