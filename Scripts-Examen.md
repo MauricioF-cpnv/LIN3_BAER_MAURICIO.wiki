@@ -13,13 +13,11 @@ w32tm /query /configuration
 ````
 ## DNS
 ````
-Function Rename-Computer([string]$newComputerName)
-{
-    $computer = Get-WmiObject -Class Win32_ComputerSystem
-    $computer.rename($newComputerName)
-}
-Rename-Computer("db")
-notepad
+Rename-Computer -NewName "db"
+notepad %WINDIR%\system32\drivers\etc\hosts
+10.2.1.5 ssh.lin3.cpnv.ch
+10.2.1.6 fs.lin3.cpnv.ch
+10.2.1.7 db.lin3.cpnv.ch
 
 ````
 ## Kerberos
