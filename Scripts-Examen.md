@@ -20,9 +20,7 @@ Function Rename-Computer([string]$newComputerName)
 }
 Rename-Computer("db")
 notepad
-echo 10.3.1.5 ssh.lin3.cpnv.ch >> %WINDIR%\system32\drivers\etc\hosts
-echo 10.3.1.6 fs.lin3.cpnv.ch >> %WINDIR%\system32\drivers\etc\hosts
-echo 10.3.1.7 db.lin3.cpnv.ch >> %WINDIR%\system32\drivers\etc\hosts
+
 ````
 ## Kerberos
 
