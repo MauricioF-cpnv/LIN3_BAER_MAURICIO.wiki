@@ -23,8 +23,8 @@ notepad %WINDIR%\system32\drivers\etc\hosts
 ## Kerberos
 
 # Linux
-# Server SSH
-## NTP
+## Serveur SSH
+### NTP
 ````
 sudo timedatectl set-timezone Europe/Zurich
 sudo apt-get install ntp -y
@@ -46,5 +46,10 @@ sudo systemctl start ntp
 ````
 tail -f /opt/ntp/ntp.log
 ````
-## Kerberos Server
-## Kerberos Client
+### Kerberos Client
+## Serveur FS
+### NTP
+
+### DNS
+
+### Kerberos Serveur
