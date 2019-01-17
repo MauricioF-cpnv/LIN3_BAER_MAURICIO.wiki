@@ -9,6 +9,7 @@ w32tm /debug /enable /file:C:\temp\log\w32tm.log /size:10000000 /entries:0-300
 start-service w32time
 w32tm /resync
 w32tm /query /status
+w32tm /query /configuration
 ````
 ## DNS
 ````
