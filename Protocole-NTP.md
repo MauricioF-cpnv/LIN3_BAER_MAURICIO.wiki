@@ -52,7 +52,7 @@ sudo systemctl status ntp
 
 * set ntp sources server (initial config and final config)
 ```
-sudo vi /etc/ntp.conf
+sudo nano /etc/ntp.conf
 ```
 ![Result](https://bitbucket.org/NGY_CPNV/lin3/wiki/img/ntpOriginalSources.PNG)
 ![Result](https://bitbucket.org/NGY_CPNV/lin3/wiki/img/ntpFinalSources.PNG)
