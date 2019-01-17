@@ -26,6 +26,7 @@ notepad
 
 # Linux
 ## NTP
+### Server SSH
 ````
 sudo timedatectl set-timezone Europe/Zurich
 sudo apt-get install ntp -y
