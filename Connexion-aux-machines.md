@@ -10,9 +10,10 @@
 
 # Connexion à Linux (FS) depuis Linux (SSH)
 1. Importer la clé .pem sur la machine SSH avec WinSCP
-2. Se connecter à la machine FS :
+2. Modifier les droits de la clé: `chmod 600 key.pem`
+3. Se connecter à la machine FS :
 `ssh -i LIN3_GROUPE3.pem admin@10.3.1.6`
-3. Pour éviter de taper la commande, on peut faire un alias : 
+4. Pour éviter de taper la commande, on peut faire un alias : 
 * Éditer le fichier .bashrc
 `nano .bashrc`
 * Ajouter l'alias
