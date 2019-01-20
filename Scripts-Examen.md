@@ -22,6 +22,22 @@ notepad %WINDIR%\system32\drivers\etc\hosts
 
 ````
 ## Kerberos
+````
+powershell
+                Invoke-WebRequest -OutFile install_krb_client.msi http://web.mit.edu/kerberos/dist/kfw/4.0/kfw-4.0.1-amd64.msi
+                Start-Process install_krb_client.msi
+               
+ksetup /setrealm LIN3.CPNV.CH
+ksetup /addkdc LIN3.CPNV.CH fs.lin3.cpnv.ch
+ksetup /addkpasswd LIN3.CPNV.CH fs.lin3.cpnv.ch
+powershell
+                setx KRB5CCNAME "%USERPROFILE%\krb5cache" /M
+notepad C:\ProgramFiles\MIT\Kerberos5\kdc.ini
+                [libdefaults]
+                               default_ccache_name = FILE:%USERPROFILE%\krb5cache
+ 
+kinit -p admin/admin
+````
 
 # Linux
 ## Serveur SSH
