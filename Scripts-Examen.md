@@ -63,6 +63,19 @@ sudo systemctl start ntp
 ````
 tail -f /opt/ntp/ntp.log
 ````
+### DNS
+````
+sudo nano /etc/hosts
+10.3.1.5 ssh.lin3.cpnv.ch
+10.3.1.6 fs.lin3.cpnv.ch
+10.3.1.7 db.lin3.cpnv.ch
+sudo nano /etc/cloud/cloud.cfg
+````
+Supprimer update_etc_hosts
+````
+sudo hostnamectl set-hostname ssh.lin3.cpnv.ch
+sudo reboot now
+````
 ### Kerberos Client
 ````
 sudo apt install krb5-config krb5-clients krb5-user
@@ -71,7 +84,67 @@ klist
 ````
 ## Serveur FS
 ### NTP
-
+sudo timedatectl set-timezone Europe/Zurich
+sudo apt-get install ntp -y
+sudo cp /etc/ntp.conf /etc/ntp.conf.bak
+sudo systemctl stop ntp
+sudo nano /etc/ntp.conf
+sudo systemctl start ntp
+sudo systemctl status ntp
+ntpq -p
+sudo mkdir -p /opt/ntp/
 ### DNS
-
+````
+sudo nano /etc/hosts
+10.3.1.5 ssh.lin3.cpnv.ch
+10.3.1.6 fs.lin3.cpnv.ch
+10.3.1.7 db.lin3.cpnv.ch
+sudo nano /etc/cloud/cloud.cfg
+````
+Supprimer update_etc_hosts
+````
+sudo hostnamectl set-hostname ssh.lin3.cpnv.ch
+sudo reboot now
+````
 ### Kerberos Serveur
+````
+sudo apt-get install krb5-{admin-server,kdc}
+Realm: lin3.cpnv.ch
+kerb serv: fs.lin3.cpnv.ch
+admin serv: fs.lin3.cpnv.ch
+sudo krb5_newrealm
+nano /etc/krb5.conf
+
+[domain-realm]
+	.lin3.cpnv.ch= lin3.cpnv.ch
+	lin3.cpnv.ch= lin3.cpnv.ch
+[logging]
+	kdc = FILE:/var/log/kerberos/krb5kdc.log
+	admin_server = FILE:/var/log/kerberos/kadmin.log
+	default = FILE:/var/log/kerberos/krb5lib.log
+
+sudo mkdir /var/log/kerberos
+sudo touch /var/log/kerberos/{krb5kdc,kadmin,krb5lib}.log
+sudo chmod -R 750  /var/log/kerberos
+sudo invoke-rc.d krb5-admin-server restart
+sudo invoke-rc.d krb5-kdc restart
+nano /etc/krb5kdc/kadm5.acl
+````
+Supprimer commentaire */admin *
+````
+sudo invoke-rc.d krb5-admin-server restart
+sudo kadmin.local
+add_policy -minlength 8 -minclasses 3 admin
+add_policy -minlength 8 -minclasses 4 host
+add_policy -minlength 8 -minclasses 4 service
+add_policy -minlength 8 -minclasses 2 user
+addprinc -policy admin admin/admin
+Cpnv123.
+Cpnv123.
+quit
+sudo kadmin -p admin/admin
+addprinc -policy user db
+Cpnv123.
+Cpnv123.
+quit
+````
