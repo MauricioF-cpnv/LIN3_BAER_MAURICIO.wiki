@@ -64,6 +64,11 @@ sudo systemctl start ntp
 tail -f /opt/ntp/ntp.log
 ````
 ### Kerberos Client
+````
+sudo apt install krb5-config krb5-clients krb5-user
+kinit -p admin/admin
+klist
+````
 ## Serveur FS
 ### NTP
 
