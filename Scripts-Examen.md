@@ -115,15 +115,25 @@ admin serv: fs.lin3.cpnv.ch
 sudo krb5_newrealm
 nano /etc/krb5.conf
 
-[domain-realm]
-	.lin3.cpnv.ch= lin3.cpnv.ch
-	lin3.cpnv.ch= lin3.cpnv.ch
+[libdefaults]
+	default_realm = LIN3.CPNV.CH
+	dns_lookup_realm = false
+	dns_lookup_kdc = true
+
+[realms]
+	LIN3.CPNV.CH = {
+		kdc = FS.LIN3.CPNV.CH
+		admin_server = FS.LIN3.CPNV.CH
+	}
+
+[domain_realm]
+	.LIN3.CPNV.CH = LIN3.CPNV.CH
+	LIN3.CPNV.CH = LIN3.CPNV.CH
 [logging]
 	kdc = FILE:/var/log/kerberos/krb5kdc.log
 	admin_server = FILE:/var/log/kerberos/kadmin.log
-	default = FILE:/var/log/kerberos/krb5lib.log
+	default = FILE:/var/log/kerberos/krb5lib.logsudo mkdir /var/log/kerberos
 
-sudo mkdir /var/log/kerberos
 sudo touch /var/log/kerberos/{krb5kdc,kadmin,krb5lib}.log
 sudo chmod -R 750  /var/log/kerberos
 sudo invoke-rc.d krb5-admin-server restart
