@@ -13,6 +13,7 @@ w32tm /query /configuration
 ````
 ## DNS
 ````
+powershell
 Rename-Computer -NewName "db"
 notepad %WINDIR%\system32\drivers\etc\hosts
 10.2.1.5 ssh.lin3.cpnv.ch
